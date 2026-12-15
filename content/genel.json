@@ -1,0 +1,32 @@
+{
+  "logo_isaret": "images/uploads/logo-isaret.png",
+  "logo": "images/uploads/logo-yazi.png",
+  "logo_tam": "images/uploads/logo-tam.png",
+  "logo_alt_yazi": "pmdesignclub",
+  "firma_adi_ust": "PERDECİ",
+  "firma_adi_alt": "MUSTAFA",
+  "sayfa_basligi": "Perdeci Mustafa | Samsun Perde, Duvar Kağıdı ve Döşemelik Kumaş",
+  "sayfa_aciklamasi": "Perdeci Mustafa — Samsun ve İstanbul'dan tüm Türkiye'ye toptan ve perakende perde, stor, jaluzi, tül, duvar kağıdı ve döşemelik kumaş.",
+  "telefon": "0362 233 10 50",
+  "whatsapp": "905000000000",
+  "eposta": "",
+  "adres": "İstasyon Mah. Cumhuriyet Cad. No:160\n55060 İlkadım / Samsun",
+  "harita_arama": "Cumhuriyet Cad. No:160 İlkadım Samsun",
+  "calisma_saatleri": "Pazartesi – Cumartesi · 08:00 – 18:00",
+  "instagram": "",
+  "facebook": "",
+  "iletisim_baslik": "İletişim",
+  "form_baslik": "Randevu & Fiyat Talebi",
+  "form_urunleri": [
+    "Salon perdesi",
+    "Mutfak perdesi",
+    "Yatak odası perdesi",
+    "Çocuk odası perdesi",
+    "Stor / Zebra / Jaluzi",
+    "Duvar kağıdı",
+    "Döşemelik kumaş",
+    "Toptan alım"
+  ],
+  "alt_bilgi_metni": "Perde · Stor · Jaluzi · Tül · Duvar Kağıdı · Döşemelik Kumaş",
+  "alt_bilgi_konum": "İlkadım / Samsun"
+}

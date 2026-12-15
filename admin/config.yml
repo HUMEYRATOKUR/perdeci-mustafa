@@ -1,0 +1,248 @@
+# =========================================================
+#  PERDECİ MUSTAFA — Yönetim paneli ayarları
+#  Kurulumda SADECE aşağıdaki "repo:" satırını değiştirin.
+# =========================================================
+backend:
+  name: github
+  repo: humeyratokur/perdeci-mustafa   # ← kendi GitHub kullanıcı adınız / depo adı
+  branch: main
+  base_url: https://api.netlify.com
+  commit_messages:
+    update: "Panelden güncellendi: {{slug}}"
+    uploadMedia: "Resim yüklendi: {{path}}"
+    deleteMedia: "Resim silindi: {{path}}"
+
+locale: tr
+media_folder: images/uploads
+public_folder: images/uploads
+site_url: /
+display_url: /
+logo_url: ""
+
+# Ortak alan tanımları
+_desen: &desen
+  label: "Resim yoksa kullanılacak desen"
+  name: desen
+  widget: select
+  required: false
+  default: linen
+  hint: "Resim yüklemediyseniz yerine bu gri desen gösterilir. Resim yüklerseniz bu ayar önemsizdir."
+  options:
+    - { label: "Keten dokusu", value: linen }
+    - { label: "Tül", value: sheer }
+    - { label: "Çizgili", value: stripe }
+    - { label: "Damask (klasik desen)", value: damask }
+    - { label: "Kadife", value: velvet }
+    - { label: "Kareli", value: check }
+    - { label: "Çiçekli", value: floral }
+    - { label: "Geometrik", value: geo }
+    - { label: "Stor / jaluzi", value: blind }
+    - { label: "Zebra", value: zebra }
+    - { label: "Tuğla", value: brick }
+    - { label: "Ahşap", value: wood }
+    - { label: "Puantiye", value: dots }
+    - { label: "Beton", value: concrete }
+_renk: &renk
+  label: "Desen rengi"
+  name: renk
+  widget: color
+  required: false
+  default: "#d9d9d7"
+_goster: &goster
+  label: "Bu bölüm sitede görünsün mü?"
+  name: goster
+  widget: boolean
+  default: true
+_urun: &urun
+  label: "Ürünler"
+  label_singular: "Ürün"
+  name: urunler
+  widget: list
+  summary: "{{fields.ad}} — {{fields.kategori}}"
+  fields:
+    - { label: "Ürün adı", name: ad, widget: string }
+    - { label: "Kategori (sekme)", name: kategori, widget: string, hint: "Aynı kategoriyi yazdığınız ürünler aynı sekmede toplanır. Yeni bir kategori yazarsanız otomatik olarak yeni sekme açılır. Örn: Salon, Mutfak, Banyo" }
+    - { label: "Resim", name: resim, widget: image, required: false, choose_url: false }
+    - { label: "Kısa açıklama", name: aciklama, widget: text, required: false }
+    - { label: "Etiket (isteğe bağlı)", name: etiket, widget: string, required: false, hint: "Örn: Yeni, Çok satan, İndirim. Boş bırakırsanız etiket görünmez." }
+    - *desen
+    - *renk
+
+collections:
+  - name: site
+    label: "Site İçeriği"
+    editor:
+      preview: false
+    files:
+
+      # ---------------- GENEL ----------------
+      - name: genel
+        label: "⚙️ Genel Ayarlar & İletişim"
+        file: content/genel.json
+        fields:
+          - { label: "M logosu (sol üstte yazının yanında)", name: logo_isaret, widget: image, required: false, choose_url: false, hint: 'Beyaz işaret + siyah zemin veya şeffaf PNG yükleyin. Boş bırakırsanız görünmez.' }
+          - { label: "Menü logosu (sol üst)", name: logo, widget: image, required: false, choose_url: false, hint: "Sitenin sol üstünde görünür. Beyaz logo + siyah zemin veya şeffaf PNG yükleyin; beyaz zeminde otomatik siyaha döner. Boş bırakırsanız firma adı yazı olarak görünür." }
+          - { label: "Menü logosunun altındaki küçük yazı", name: logo_alt_yazi, widget: string, required: false, hint: "Örn: pmdesignclub. Boş bırakırsanız görünmez." }
+          - { label: "Tam logo (alt bilgide görünür)", name: logo_tam, widget: image, required: false, choose_url: false, hint: "Sayfanın en altındaki siyah bölümde büyük olarak görünür." }
+          - { label: "Logo üst yazı", name: firma_adi_ust, widget: string }
+          - { label: "Logo alt yazı", name: firma_adi_alt, widget: string }
+          - { label: "Tarayıcı sekmesindeki başlık (Google'da görünür)", name: sayfa_basligi, widget: string }
+          - { label: "Google açıklaması", name: sayfa_aciklamasi, widget: text }
+          - { label: "Telefon", name: telefon, widget: string }
+          - { label: "WhatsApp numarası", name: whatsapp, widget: string, hint: "Başında 90 olacak şekilde, boşluksuz. Örn: 905321234567" }
+          - { label: "E-posta", name: eposta, widget: string, required: false }
+          - { label: "Adres", name: adres, widget: text }
+          - { label: "Harita için adres", name: harita_arama, widget: string, required: false, hint: "Google Haritalar'da aratılacak adres. Boş bırakırsanız harita görünmez." }
+          - { label: "Çalışma saatleri", name: calisma_saatleri, widget: string }
+          - { label: "Instagram linki", name: instagram, widget: string, required: false }
+          - { label: "Facebook linki", name: facebook, widget: string, required: false }
+          - { label: "İletişim bölümü başlığı", name: iletisim_baslik, widget: string }
+          - { label: "Form başlığı", name: form_baslik, widget: string }
+          - { label: "Formdaki ürün seçenekleri", name: form_urunleri, widget: list, field: { label: "Seçenek", name: secenek, widget: string } }
+          - { label: "Alt bilgi yazısı", name: alt_bilgi_metni, widget: string }
+          - { label: "Alt bilgi konum", name: alt_bilgi_konum, widget: string }
+
+      # ---------------- ANA SAYFA ----------------
+      - name: anasayfa
+        label: "🏠 Ana Sayfa (Giriş Ekranı)"
+        file: content/anasayfa.json
+        fields:
+          - { label: "Arka plan resmi", name: arka_plan_resmi, widget: image, required: false, choose_url: false, hint: "Yatay, büyük bir fotoğraf seçin. Site otomatik siyah-beyaz ve koyu gösterir. Boş bırakırsanız perde deseni görünür." }
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Büyük PM yazısını göster", name: logo_goster, widget: boolean, default: true, hint: "Açıksa giriş ekranında başlığın üstünde büyük PM harfleri görünür." }
+          - { label: "Büyük başlık satırları", name: baslik_satirlari, widget: list, field: { label: "Satır", name: satir, widget: string }, hint: "Her satır alt alta yazılır. Örn: Perde / Duvar Kağıdı / Döşemelik Kumaş" }
+          - { label: "Açıklama", name: aciklama, widget: text }
+          - { label: "Buton yazısı", name: buton_yazisi, widget: string }
+          - { label: "Kayan şeritteki yazılar", name: kayan_yazilar, widget: list, field: { label: "Yazı", name: yazi, widget: string } }
+          - label: "Kategori kartları"
+            label_singular: "Kart"
+            name: kategori_kartlari
+            widget: list
+            summary: "{{fields.baslik}}"
+            fields:
+              - { label: "Başlık", name: baslik, widget: string }
+              - { label: "Açıklama", name: aciklama, widget: string, required: false }
+              - { label: "Resim", name: resim, widget: image, required: false, choose_url: false }
+              - label: "Tıklayınca gidilecek bölüm"
+                name: link
+                widget: select
+                options:
+                  - { label: "Perdeler", value: "#perdeler" }
+                  - { label: "Duvar Kağıtları", value: "#duvar-kagitlari" }
+                  - { label: "Döşemelik", value: "#dosemelik" }
+                  - { label: "Hizmetler", value: "#hizmetler" }
+                  - { label: "Galeri", value: "#galeri" }
+                  - { label: "Hakkımızda", value: "#hakkimizda" }
+                  - { label: "İletişim", value: "#iletisim" }
+              - *desen
+
+      # ---------------- PERDELER ----------------
+      - name: perdeler
+        label: "🪟 Perdeler"
+        file: content/perdeler.json
+        fields:
+          - *goster
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Başlık", name: baslik, widget: string }
+          - { label: "Açıklama", name: aciklama, widget: text, required: false }
+          - *urun
+
+      # ---------------- DUVAR KAĞITLARI ----------------
+      - name: duvar-kagitlari
+        label: "🧱 Duvar Kağıtları"
+        file: content/duvar-kagitlari.json
+        fields:
+          - *goster
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Başlık", name: baslik, widget: string }
+          - { label: "Açıklama", name: aciklama, widget: text, required: false }
+          - *urun
+
+      # ---------------- DÖŞEMELİK ----------------
+      - name: dosemelik
+        label: "🛋️ Döşemelik Kumaş"
+        file: content/dosemelik.json
+        fields:
+          - *goster
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Başlık", name: baslik, widget: string }
+          - { label: "Açıklama", name: aciklama, widget: text }
+          - { label: "Madde listesi", name: maddeler, widget: list, field: { label: "Madde", name: madde, widget: string } }
+          - { label: "Buton yazısı", name: buton_yazisi, widget: string }
+          - label: "Kumaşlar"
+            label_singular: "Kumaş"
+            name: kumaslar
+            widget: list
+            summary: "{{fields.ad}}"
+            fields:
+              - { label: "Kumaş adı", name: ad, widget: string }
+              - { label: "Resim", name: resim, widget: image, required: false, choose_url: false }
+              - *desen
+              - *renk
+
+      # ---------------- HİZMETLER ----------------
+      - name: hizmetler
+        label: "🧵 Hizmetler"
+        file: content/hizmetler.json
+        fields:
+          - *goster
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Başlık", name: baslik, widget: string }
+          - { label: "Açıklama", name: aciklama, widget: text, required: false }
+          - label: "Hizmetler"
+            label_singular: "Hizmet"
+            name: hizmetler
+            widget: list
+            summary: "{{fields.baslik}}"
+            fields:
+              - { label: "Hizmet adı", name: baslik, widget: string }
+              - { label: "Açıklama", name: aciklama, widget: text }
+
+      # ---------------- GALERİ ----------------
+      - name: galeri
+        label: "🖼️ Yaptığımız İşler (Galeri)"
+        file: content/galeri.json
+        fields:
+          - *goster
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Başlık", name: baslik, widget: string }
+          - { label: "Açıklama", name: aciklama, widget: text, required: false }
+          - label: "Fotoğraflar"
+            label_singular: "Fotoğraf"
+            name: resimler
+            widget: list
+            summary: "{{fields.kategori}} — {{fields.baslik}}"
+            fields:
+              - { label: "Fotoğraf", name: resim, widget: image, required: false, choose_url: false }
+              - { label: "Açıklama (fotoğrafın altında yazar)", name: baslik, widget: string, required: false }
+              - { label: "Kategori (sekme)", name: kategori, widget: string, required: false, hint: "Aynı kategoriyi yazdığınız fotoğraflar aynı sekmede toplanır. Yeni bir isim yazarsanız otomatik yeni sekme açılır. Örn: Salon, Mutfak, Yatak Odası, Duvar Kağıdı" }
+              - label: "Boyut"
+                name: boyut
+                widget: select
+                default: normal
+                options:
+                  - { label: "Normal (kare)", value: normal }
+                  - { label: "Uzun (dikey fotoğraflar için)", value: tall }
+                  - { label: "Geniş (yatay fotoğraflar için)", value: wide }
+              - *desen
+              - *renk
+
+      # ---------------- HAKKIMIZDA ----------------
+      - name: hakkimizda
+        label: "📖 Hakkımızda"
+        file: content/hakkimizda.json
+        fields:
+          - *goster
+          - { label: "Üst küçük yazı", name: ust_yazi, widget: string, required: false }
+          - { label: "Başlık", name: baslik, widget: string }
+          - { label: "Büyük yazı", name: buyuk_metin, widget: text }
+          - { label: "Normal yazı", name: metin, widget: text }
+          - { label: "Fotoğraf (isteğe bağlı)", name: resim, widget: image, required: false, choose_url: false }
+          - label: "Rakamlar"
+            label_singular: "Rakam"
+            name: rakamlar
+            widget: list
+            summary: "{{fields.sayi}} {{fields.etiket}}"
+            fields:
+              - { label: "Sayı", name: sayi, widget: string }
+              - { label: "Açıklama", name: etiket, widget: string }

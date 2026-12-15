@@ -1,0 +1,16 @@
+{
+  "goster": true,
+  "ust_yazi": "Koleksiyon / 03",
+  "baslik": "Döşemelik Kumaş",
+  "aciklama": "Koltuk, kanepe, sandalye ve yatak başlığı için dayanıklı, kolay temizlenen kumaşlar. Metre ile satış yapıyoruz; toptan alımlarda özel fiyat sunuyoruz.",
+  "maddeler": ["Leke tutmayan ve su itici seçenekler", "Evcil hayvan dostu, tırnak izi yapmayan kumaşlar", "Yüksek sürtünme dayanımı", "Numune kartelayı size getiriyoruz"],
+  "buton_yazisi": "Kartela İste",
+  "kumaslar": [
+    { "ad": "Kadife", "resim": "", "desen": "velvet", "renk": "#1f1f1f" },
+    { "ad": "Keten", "resim": "", "desen": "linen", "renk": "#cfcfcc" },
+    { "ad": "Şönil", "resim": "", "desen": "linen", "renk": "#6d6d6a" },
+    { "ad": "Deri görünüm", "resim": "", "desen": "velvet", "renk": "#4a4a48" },
+    { "ad": "Bukle", "resim": "", "desen": "concrete", "renk": "#eeeeec" },
+    { "ad": "Ekose", "resim": "", "desen": "check", "renk": "#e6e6e3" }
+  ]
+}

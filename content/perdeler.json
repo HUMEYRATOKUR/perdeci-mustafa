@@ -1,0 +1,23 @@
+{
+  "goster": true,
+  "ust_yazi": "Koleksiyon / 01",
+  "baslik": "Perdeler",
+  "aciklama": "Odaya göre seçin. Beğendiğiniz modelin fiyatını tek tıkla WhatsApp'tan sorabilirsiniz.",
+  "urunler": [
+    { "ad": "Keten Görünümlü Fon", "kategori": "Salon", "aciklama": "Doğal dokulu, ağır düşümlü fon perde. Kanun pile dikim.", "resim": "", "etiket": "Çok satan", "desen": "linen", "renk": "#cfcfcc" },
+    { "ad": "Jakar Desenli Fon", "kategori": "Salon", "aciklama": "Klasik damask desen, zamansız bir şıklık.", "resim": "", "etiket": "", "desen": "damask", "renk": "#ececea" },
+    { "ad": "İnci Tül", "kategori": "Salon", "aciklama": "Işığı yumuşatan dökümlü tül. Yüksek tavanlara uygun.", "resim": "", "etiket": "", "desen": "sheer", "renk": "#f2f2f0" },
+    { "ad": "Kadife Fon – Antrasit", "kategori": "Salon", "aciklama": "Lüks kadife dokusu, ışık geçirmez astarlı.", "resim": "", "etiket": "Yeni", "desen": "velvet", "renk": "#2c2c2c" },
+    { "ad": "Kısa Boy Kareli", "kategori": "Mutfak", "aciklama": "Pencere boyu, yıkanabilir pamuklu kumaş.", "resim": "", "etiket": "", "desen": "check", "renk": "#f1f1ef" },
+    { "ad": "Mutfak Stor", "kategori": "Mutfak", "aciklama": "Leke tutmayan, silinebilir yüzey. Zincirli mekanizma.", "resim": "", "etiket": "", "desen": "blind", "renk": "#dededc" },
+    { "ad": "Desenli Kısa Tül", "kategori": "Mutfak", "aciklama": "Ferah görünüm, buhara ve yağa dayanıklı.", "resim": "", "etiket": "", "desen": "floral", "renk": "#f4f4f2" },
+    { "ad": "Blackout Fon", "kategori": "Yatak Odası", "aciklama": "%100 karartma, ısı ve ses yalıtımı sağlar.", "resim": "", "etiket": "Karartma", "desen": "linen", "renk": "#4a4a4a" },
+    { "ad": "Saten Fon", "kategori": "Yatak Odası", "aciklama": "Parlak saten dokusu, zarif bir görünüm.", "resim": "", "etiket": "", "desen": "velvet", "renk": "#bdbdba" },
+    { "ad": "Çizgili Keten", "kategori": "Yatak Odası", "aciklama": "Modern ince çizgiler, doğal doku.", "resim": "", "etiket": "", "desen": "stripe", "renk": "#e6e6e3" },
+    { "ad": "Puantiyeli Karartma", "kategori": "Çocuk Odası", "aciklama": "Gündüz uykusu için karartmalı, eğlenceli desen.", "resim": "", "etiket": "", "desen": "dots", "renk": "#f0f0ee" },
+    { "ad": "Geometrik Desen", "kategori": "Çocuk Odası", "aciklama": "Yumuşak tonlarda geometrik desen.", "resim": "", "etiket": "", "desen": "geo", "renk": "#f2f2f0" },
+    { "ad": "Zebra Perde", "kategori": "Stor & Zebra", "aciklama": "Gün ışığını şeritlerle ayarlayın. Ev ve ofise uygun.", "resim": "", "etiket": "", "desen": "zebra", "renk": "#7a7a77" },
+    { "ad": "Ahşap Jaluzi", "kategori": "Stor & Zebra", "aciklama": "Ahşap lamel, sıcak ve doğal bir görünüm.", "resim": "", "etiket": "", "desen": "blind", "renk": "#6f6f6c" },
+    { "ad": "Screen Stor", "kategori": "Stor & Zebra", "aciklama": "Dışarıyı gösterir, içeriyi göstermez. UV korumalı.", "resim": "", "etiket": "", "desen": "linen", "renk": "#a8a8a5" }
+  ]
+}

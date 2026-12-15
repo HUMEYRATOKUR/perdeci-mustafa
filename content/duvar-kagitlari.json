@@ -1,0 +1,16 @@
+{
+  "goster": true,
+  "ust_yazi": "Koleksiyon / 02",
+  "baslik": "Duvar Kağıtları",
+  "aciklama": "Yerli ve ithal koleksiyonlar. Duvar hazırlığından uygulamaya kadar biz yapıyoruz.",
+  "urunler": [
+    { "ad": "Klasik Damask", "kategori": "Desenli", "aciklama": "Salon ve yemek odaları için zarif desen.", "resim": "", "etiket": "", "desen": "damask", "renk": "#2a2a2a" },
+    { "ad": "Botanik", "kategori": "Desenli", "aciklama": "Doğadan ilham alan yaprak desenleri.", "resim": "", "etiket": "Yeni", "desen": "floral", "renk": "#d8d8d5" },
+    { "ad": "Keten Dokulu", "kategori": "Düz & Doku", "aciklama": "Sade, dokulu yüzey. Her odaya uyar.", "resim": "", "etiket": "", "desen": "linen", "renk": "#e3e3e0" },
+    { "ad": "Beton Görünüm", "kategori": "Düz & Doku", "aciklama": "Endüstriyel ve modern mekânlar için.", "resim": "", "etiket": "", "desen": "concrete", "renk": "#9d9d9a" },
+    { "ad": "Tuğla Desen", "kategori": "3D & Taş", "aciklama": "Gerçekçi tuğla dokusu, 3D görünüm.", "resim": "", "etiket": "", "desen": "brick", "renk": "#efefed" },
+    { "ad": "Ahşap Panel", "kategori": "3D & Taş", "aciklama": "Lambri görünümü, modern çizgiler.", "resim": "", "etiket": "", "desen": "wood", "renk": "#8a8a87" },
+    { "ad": "Puantiye", "kategori": "Çocuk Odası", "aciklama": "Silinebilir yüzey, sağlığa zararsız boya.", "resim": "", "etiket": "", "desen": "dots", "renk": "#f4f4f2" },
+    { "ad": "İnce Çizgi", "kategori": "Çocuk Odası", "aciklama": "Bebek ve çocuk odaları için sade çizgiler.", "resim": "", "etiket": "", "desen": "stripe", "renk": "#f0f0ee" }
+  ]
+}

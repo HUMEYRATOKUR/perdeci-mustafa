@@ -1,0 +1,36 @@
+{
+  "ust_yazi": "Samsun · İstanbul · Türkiye geneli",
+  "logo_goster": true,
+  "baslik_satirlari": [
+    "Perde",
+    "Duvar Kağıdı",
+    "Döşemelik Kumaş"
+  ],
+  "aciklama": "2013'ten bu yana perde tasarımı, duvar kağıdı ve döşemelik kumaşta toptan ve perakende hizmet. Ölçü, dikim ve montaj tek elden.",
+  "buton_yazisi": "",
+  "arka_plan_resmi": "",
+  "kayan_yazilar": [],
+  "kategori_kartlari": [
+    {
+      "baslik": "Perdeler",
+      "aciklama": "Salon, mutfak, yatak odası, çocuk odası, stor, zebra, jaluzi",
+      "resim": "",
+      "desen": "sheer",
+      "link": "#perdeler"
+    },
+    {
+      "baslik": "Duvar Kağıtları",
+      "aciklama": "Desenli, düz, dokulu, 3D ve çocuk odası koleksiyonları",
+      "resim": "",
+      "desen": "damask",
+      "link": "#duvar-kagitlari"
+    },
+    {
+      "baslik": "Döşemelik Kumaş",
+      "aciklama": "Kadife, keten, şönil, bukle ve deri görünüm kumaşlar",
+      "resim": "",
+      "desen": "velvet",
+      "link": "#dosemelik"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "goster": true,
+  "ust_yazi": "Süreç",
+  "baslik": "Hizmetlerimiz",
+  "aciklama": "Pencerenizin ölçüsünden son ütüsüne kadar her adım bizde.",
+  "hizmetler": [
+    { "baslik": "Ücretsiz Keşif & Ölçü", "aciklama": "Evinize ya da iş yerinize gelip ölçü alıyor, kartelaları yanımızda getiriyoruz." },
+    { "baslik": "Perde Tasarım", "aciklama": "Mekânınıza uygun kumaş, desen ve model seçiminde danışmanlık veriyoruz." },
+    { "baslik": "Özel Dikim", "aciklama": "Pile, kanun pile, kruvaze ve fon modellerini ölçünüze göre dikiyoruz." },
+    { "baslik": "Montaj", "aciklama": "Korniş, ray ve rustik montajını yapıp perdenizi asılı ve ütülü teslim ediyoruz." },
+    { "baslik": "Duvar Kağıdı Uygulama", "aciklama": "Duvar hazırlığından kesime kadar temiz ve düzgün uygulama." },
+    { "baslik": "Toptan Satış", "aciklama": "Samsun ve İstanbul'dan Türkiye geneline toptan perde ve kumaş tedariki." }
+  ]
+}

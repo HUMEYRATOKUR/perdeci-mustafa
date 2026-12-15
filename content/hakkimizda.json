@@ -1,0 +1,13 @@
+{
+  "goster": true,
+  "ust_yazi": "Hikayemiz",
+  "baslik": "Hakkımızda",
+  "buyuk_metin": "Perdeci Mustafa, 2013 yılında Samsun'da kuruldu. Bugün Samsun ve İstanbul'dan tüm Türkiye'ye toptan ve perakende hizmet veriyoruz.",
+  "metin": "Perde tasarımı, duvar kağıdı ve döşemelik kumaş alanlarında çalışıyoruz. Her perdeyi ölçüye özel hazırlıyor, montajı kendi ekibimizle yapıyoruz. Amacımız, kaliteli ürünü doğru fiyatla ve özenli işçilikle evinize ulaştırmak.",
+  "resim": "",
+  "rakamlar": [
+    { "sayi": "2013", "etiket": "kuruluş" },
+    { "sayi": "2", "etiket": "şehir: Samsun & İstanbul" },
+    { "sayi": "81", "etiket": "ile gönderim" }
+  ]
+}
