@@ -131,6 +131,7 @@ function katalogBagla(id, urunler, tur) {
   const filtreler = document.querySelector(`[data-katalog="${id}"]`);
   const grid = document.querySelector(`[data-grid="${id}"]`);
   if (!filtreler) return;
+  urunler.forEach(u => { u.kategori = (u.kategori || "").trim(); });
   const kategoriler = [...new Set(urunler.map(u => u.kategori).filter(Boolean))];
   if (kategoriler.length < 2) filtreler.remove();
   else {
@@ -186,7 +187,8 @@ function hizmetler(d) {
 
 let GALERI = [];
 function galeri(d) {
-  GALERI = d.resimler || [];
+  // Kategori adlarındaki baş/son boşluklar temizlenir (" Salon" = "Salon")
+  GALERI = (d.resimler || []).map(g => ({ ...g, kategori: (g.kategori || "").trim(), baslik: g.baslik || "" }));
   return `
   <section class="section" id="galeri">
     <div class="container">
@@ -202,7 +204,7 @@ function galeriBagla() {
   if (!kutu) return;
   const ciz = kat => {
     kutu.innerHTML = GALERI.map((g, i) => (kat === "Tümü" || g.kategori === kat) ? `
-      <button class="gallery-item ${g.boyut === "tall" || g.boyut === "wide" ? g.boyut : ""}" data-i="${i}" aria-label="${esc(g.baslik)} – büyüt">
+      <button class="gallery-item ${g.boyut === "tall" || g.boyut === "wide" ? g.boyut : ""}" data-i="${i}" aria-label="${esc(g.baslik || "Fotoğraf")} – büyüt">
         ${gorsel(g, g.baslik)}
         ${g.baslik ? `<figcaption>${esc(g.baslik)}</figcaption>` : ""}
       </button>` : "").join("") || `<p class="muted">Henüz fotoğraf eklenmedi.</p>`;
@@ -356,18 +358,51 @@ async function baslat() {
 function etkilesimler() {
   // Galeri büyütme
   const lightbox = $("#lightbox"), lbContent = $("#lbContent");
+  // Açılan fotoğrafın kategorisindeki fotoğraflar arasında gezinilir (başka kategoriye geçmez)
+  let lbListe = [], lbSira = 0;
+  const lbGoster = () => {
+    const g = GALERI[lbListe[lbSira]];
+    lbContent.innerHTML = `${gorsel(g, g.baslik)}${g.baslik ? `<figcaption>${esc(g.baslik)}</figcaption>` : ""}`;
+    const coklu = lbListe.length > 1;
+    $("#lbPrev").hidden = $("#lbNext").hidden = !coklu;
+    $("#lbCount").textContent = coklu ? `${g.kategori ? g.kategori + " · " : ""}${lbSira + 1} / ${lbListe.length}` : "";
+  };
+  const lbGec = yon => {
+    if (lbListe.length < 2) return;
+    lbSira = (lbSira + yon + lbListe.length) % lbListe.length;
+    lbGoster();
+  };
   $("#gallery")?.addEventListener("click", e => {
     const item = e.target.closest(".gallery-item");
     if (!item) return;
-    const g = GALERI[item.dataset.i];
-    lbContent.innerHTML = `${gorsel(g, g.baslik)}${g.baslik ? `<figcaption>${esc(g.baslik)}</figcaption>` : ""}`;
+    const i = Number(item.dataset.i);
+    const kat = GALERI[i].kategori || "";
+    lbListe = GALERI.map((g, j) => (g.kategori || "") === kat ? j : -1).filter(j => j >= 0);
+    lbSira = lbListe.indexOf(i);
+    lbGoster();
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
   });
   const lbKapat = () => { lightbox.hidden = true; document.body.style.overflow = ""; };
   $("#lbClose").addEventListener("click", lbKapat);
+  $("#lbPrev").addEventListener("click", () => lbGec(-1));
+  $("#lbNext").addEventListener("click", () => lbGec(1));
   lightbox.addEventListener("click", e => { if (e.target === lightbox) lbKapat(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lightbox.hidden) lbKapat(); });
+  document.addEventListener("keydown", e => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") lbKapat();
+    else if (e.key === "ArrowLeft") lbGec(-1);
+    else if (e.key === "ArrowRight") lbGec(1);
+  });
+  // Telefonda parmakla kaydırarak geçiş
+  let dokunX = null;
+  lightbox.addEventListener("touchstart", e => { dokunX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener("touchend", e => {
+    if (dokunX === null) return;
+    const fark = e.changedTouches[0].clientX - dokunX;
+    if (Math.abs(fark) > 50) lbGec(fark < 0 ? 1 : -1);
+    dokunX = null;
+  });
 
   // Mobil menü
   const header = $("#header"), menuToggle = $("#menuToggle"), nav = $("#nav");
