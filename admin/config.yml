@@ -16,9 +16,8 @@ backend:
 locale: tr
 media_folder: images/uploads
 public_folder: images/uploads
-site_url: /
-display_url: /
-logo_url: ""
+site_url: https://humeyratokur.github.io/perdeci-mustafa/
+display_url: https://humeyratokur.github.io/perdeci-mustafa/
 
 # Ortak alan tanımları
 _desen: &desen
