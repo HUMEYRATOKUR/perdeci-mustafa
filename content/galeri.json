@@ -4,15 +4,91 @@
   "baslik": "Yaptığımız İşler",
   "aciklama": "Müşterilerimizin evlerinden ve iş yerlerinden uygulamalar. Kategoriye göre filtreleyin, büyütmek için tıklayın.",
   "resimler": [
-    { "baslik": "Salon — keten fon & tül", "kategori": "Salon", "resim": "", "boyut": "tall", "desen": "sheer", "renk": "#e9e9e7" },
-    { "baslik": "Salon — kadife fon", "kategori": "Salon", "resim": "", "boyut": "normal", "desen": "velvet", "renk": "#2b2b2b" },
-    { "baslik": "Mutfak — stor", "kategori": "Mutfak", "resim": "", "boyut": "normal", "desen": "blind", "renk": "#d6d6d3" },
-    { "baslik": "Mutfak — kısa tül", "kategori": "Mutfak", "resim": "", "boyut": "normal", "desen": "floral", "renk": "#f0f0ee" },
-    { "baslik": "Yatak odası — blackout", "kategori": "Yatak Odası", "resim": "", "boyut": "wide", "desen": "linen", "renk": "#4a4a4a" },
-    { "baslik": "Çocuk odası — puantiye", "kategori": "Çocuk Odası", "resim": "", "boyut": "normal", "desen": "dots", "renk": "#efefed" },
-    { "baslik": "Ofis — zebra", "kategori": "Stor & Zebra", "resim": "", "boyut": "normal", "desen": "zebra", "renk": "#5e5e5c" },
-    { "baslik": "Yemek odası — damask", "kategori": "Duvar Kağıdı", "resim": "", "boyut": "wide", "desen": "damask", "renk": "#1e1e1e" },
-    { "baslik": "Yatak odası — tuğla", "kategori": "Duvar Kağıdı", "resim": "", "boyut": "normal", "desen": "brick", "renk": "#efefed" },
-    { "baslik": "Koltuk — şönil döşeme", "kategori": "Döşemelik", "resim": "", "boyut": "wide", "desen": "linen", "renk": "#7a7a77" }
+    {
+      "baslik": "Salon — keten fon & tül",
+      "kategori": "Salon",
+      "resim": "",
+      "boyut": "tall",
+      "desen": "sheer",
+      "renk": "#e9e9e7"
+    },
+    {
+      "baslik": "Salon — kadife fon",
+      "kategori": "Salon",
+      "resim": "",
+      "boyut": "normal",
+      "desen": "velvet",
+      "renk": "#2b2b2b"
+    },
+    {
+      "baslik": "Mutfak — stor",
+      "kategori": "Mutfak",
+      "resim": "",
+      "boyut": "normal",
+      "desen": "blind",
+      "renk": "#d6d6d3"
+    },
+    {
+      "baslik": "Mutfak — kısa tül",
+      "kategori": "Mutfak",
+      "resim": "",
+      "boyut": "normal",
+      "desen": "floral",
+      "renk": "#f0f0ee"
+    },
+    {
+      "baslik": "Yatak odası — blackout",
+      "kategori": "Yatak Odası",
+      "resim": "",
+      "boyut": "wide",
+      "desen": "linen",
+      "renk": "#4a4a4a"
+    },
+    {
+      "baslik": "Çocuk odası — puantiye",
+      "kategori": "Çocuk Odası",
+      "resim": "",
+      "boyut": "normal",
+      "desen": "dots",
+      "renk": "#efefed"
+    },
+    {
+      "baslik": "Ofis — zebra",
+      "kategori": "Stor & Zebra",
+      "resim": "",
+      "boyut": "normal",
+      "desen": "zebra",
+      "renk": "#5e5e5c"
+    },
+    {
+      "baslik": "Yemek odası — damask",
+      "kategori": "Duvar Kağıdı",
+      "resim": "",
+      "boyut": "wide",
+      "desen": "damask",
+      "renk": "#1e1e1e"
+    },
+    {
+      "baslik": "Yatak odası — tuğla",
+      "kategori": "Duvar Kağıdı",
+      "resim": "",
+      "boyut": "normal",
+      "desen": "brick",
+      "renk": "#efefed"
+    },
+    {
+      "baslik": "Koltuk — şönil döşeme",
+      "kategori": "Döşemelik",
+      "resim": "",
+      "boyut": "wide",
+      "desen": "linen",
+      "renk": "#7a7a77"
+    },
+    {
+      "boyut": "normal",
+      "desen": null,
+      "renk": "",
+      "resim": "images/uploads/fde33304-4db1-4d6b-a51e-a103b38822a4.jpg"
+    }
   ]
 }
