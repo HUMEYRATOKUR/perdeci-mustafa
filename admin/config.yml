@@ -7,6 +7,7 @@ backend:
   repo: humeyratokur/perdeci-mustafa   # ← kendi GitHub kullanıcı adınız / depo adı
   branch: main
   base_url: https://api.netlify.com
+  site_domain: perdecimustafa.netlify.app   # panel girişi Netlify üzerinden yapılır (site GitHub Pages'te olsa da)
   commit_messages:
     update: "Panelden güncellendi: {{slug}}"
     uploadMedia: "Resim yüklendi: {{path}}"
