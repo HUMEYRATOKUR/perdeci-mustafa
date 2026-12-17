@@ -112,14 +112,36 @@ function katalog(id, d, tur, koyu) {
   </section>`;
 }
 
+// Ürünün fotoğrafları: ana fotoğraf + renk seçenekleri
+const URUN_KAYIT = [];
+function urunFotolari(u) {
+  const ana = { resim: u.resim, desen: u.desen, renk: u.renk, baslik: u.ad, renkAdi: "" };
+  const secenekler = (u.renk_secenekleri || [])
+    .filter(r => r && r.resim)
+    .map(r => ({ resim: r.resim, baslik: u.ad + (r.ad ? " — " + r.ad : ""), renkAdi: r.ad || "" }));
+  return [ana, ...secenekler];
+}
+
 function urunKarti(u, tur) {
   const mesaj = `Merhaba, sitenizdeki "${u.ad}" (${tur}${u.kategori ? " – " + u.kategori : ""}) hakkında fiyat bilgisi almak istiyorum.`;
+  const fotolar = urunFotolari(u);
+  const k = URUN_KAYIT.push(fotolar) - 1;
+  const renkler = fotolar.length > 1 ? `
+      <div class="renkler" role="group" aria-label="Renk seçenekleri">
+        ${fotolar.map((f, i) => `
+        <button class="renk${i === 0 ? " active" : ""}" data-f="${i}" aria-label="${esc(f.renkAdi || (i === 0 ? "Ana fotoğraf" : "Renk " + i))}" title="${esc(f.renkAdi || (i === 0 ? "Ana fotoğraf" : ""))}">
+          ${f.resim ? `<img src="${esc(yol(f.resim))}" alt="" loading="lazy">` : gorsel(f, "")}
+        </button>`).join("")}
+      </div>
+      <span class="renk-adi"></span>` : "";
   return `
-    <article class="product">
-      <div class="product-media">
+    <article class="product" data-k="${k}">
+      <button class="product-media" data-f="0" aria-label="${esc(u.ad)} – fotoğrafı büyüt">
         ${gorsel(u, u.ad)}
         ${u.etiket ? `<span class="tag">${esc(u.etiket)}</span>` : ""}
-      </div>
+        ${fotolar.length > 1 ? `<span class="renk-sayisi">${fotolar.length - 1} renk</span>` : ""}
+      </button>
+      ${renkler}
       ${u.kategori ? `<span class="kat">${esc(u.kategori)}</span>` : ""}
       <h3>${esc(u.ad)}</h3>
       ${u.aciklama ? `<p>${esc(u.aciklama)}</p>` : "<p></p>"}
@@ -358,30 +380,54 @@ async function baslat() {
 function etkilesimler() {
   // Galeri büyütme
   const lightbox = $("#lightbox"), lbContent = $("#lbContent");
-  // Açılan fotoğrafın kategorisindeki fotoğraflar arasında gezinilir (başka kategoriye geçmez)
-  let lbListe = [], lbSira = 0;
+  // Büyük fotoğraf ekranı: verilen fotoğraf listesi içinde sağa/sola geçilir
+  let lbListe = [], lbSira = 0, lbEtiket = "";
   const lbGoster = () => {
-    const g = GALERI[lbListe[lbSira]];
+    const g = lbListe[lbSira];
     lbContent.innerHTML = `${gorsel(g, g.baslik)}${g.baslik ? `<figcaption>${esc(g.baslik)}</figcaption>` : ""}`;
     const coklu = lbListe.length > 1;
     $("#lbPrev").hidden = $("#lbNext").hidden = !coklu;
-    $("#lbCount").textContent = coklu ? `${g.kategori ? g.kategori + " · " : ""}${lbSira + 1} / ${lbListe.length}` : "";
+    $("#lbCount").textContent = coklu ? `${lbEtiket ? lbEtiket + " · " : ""}${lbSira + 1} / ${lbListe.length}` : "";
   };
   const lbGec = yon => {
     if (lbListe.length < 2) return;
     lbSira = (lbSira + yon + lbListe.length) % lbListe.length;
     lbGoster();
   };
+  const lbAc = (liste, sira, etiket) => {
+    lbListe = liste; lbSira = sira; lbEtiket = etiket || "";
+    lbGoster();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+  // Galeri: sadece aynı kategorideki fotoğraflar (başka kategoriye geçmez)
   $("#gallery")?.addEventListener("click", e => {
     const item = e.target.closest(".gallery-item");
     if (!item) return;
     const i = Number(item.dataset.i);
     const kat = GALERI[i].kategori || "";
-    lbListe = GALERI.map((g, j) => (g.kategori || "") === kat ? j : -1).filter(j => j >= 0);
-    lbSira = lbListe.indexOf(i);
-    lbGoster();
-    lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
+    const sirali = GALERI.map((g, j) => (g.kategori || "") === kat ? j : -1).filter(j => j >= 0);
+    lbAc(sirali.map(j => GALERI[j]), sirali.indexOf(i), kat);
+  });
+  // Ürünler: renk karesine tıklayınca ana fotoğraf değişir, fotoğrafa tıklayınca büyür
+  document.addEventListener("click", e => {
+    const kart = e.target.closest(".product[data-k]");
+    if (!kart) return;
+    const fotolar = URUN_KAYIT[kart.dataset.k];
+    const renk = e.target.closest(".renk");
+    if (renk) {
+      const f = fotolar[renk.dataset.f];
+      const medya = $(".product-media", kart);
+      const eski = medya.querySelector("img, .swatch");
+      eski.outerHTML = gorsel(f, f.baslik);
+      medya.dataset.f = renk.dataset.f;
+      kart.querySelectorAll(".renk").forEach(b => b.classList.toggle("active", b === renk));
+      const ad = $(".renk-adi", kart);
+      if (ad) ad.textContent = f.renkAdi;
+      return;
+    }
+    const medya = e.target.closest(".product-media");
+    if (medya) lbAc(fotolar, Number(medya.dataset.f || 0), fotolar.length > 1 ? "Renkler" : "");
   });
   const lbKapat = () => { lightbox.hidden = true; document.body.style.overflow = ""; };
   $("#lbClose").addEventListener("click", lbKapat);

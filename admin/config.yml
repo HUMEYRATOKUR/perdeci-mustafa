@@ -62,7 +62,18 @@ _urun: &urun
   fields:
     - { label: "Ürün adı", name: ad, widget: string }
     - { label: "Kategori (sekme)", name: kategori, widget: string, hint: "Aynı kategoriyi yazdığınız ürünler aynı sekmede toplanır. Yeni bir kategori yazarsanız otomatik olarak yeni sekme açılır. Örn: Salon, Mutfak, Banyo" }
-    - { label: "Resim", name: resim, widget: image, required: false, choose_url: false }
+    - { label: "Ana fotoğraf", name: resim, widget: image, required: false, choose_url: false }
+    - label: "Renk seçenekleri (eşlikçi fotoğraflar)"
+      label_singular: "Renk seçeneği"
+      name: renk_secenekleri
+      widget: list
+      required: false
+      collapsed: true
+      summary: "{{fields.ad}}"
+      hint: "Ana fotoğrafın altında küçük kareler olarak görünür. İstediğiniz kadar ekleyebilirsiniz. Ziyaretçi kareye tıklayınca büyük fotoğraf o renge döner."
+      fields:
+        - { label: "Renk adı (isteğe bağlı)", name: ad, widget: string, required: false, hint: "Örn: Krem, Antrasit, Gül kurusu" }
+        - { label: "Fotoğraf", name: resim, widget: image, choose_url: false }
     - { label: "Kısa açıklama", name: aciklama, widget: text, required: false }
     - { label: "Etiket (isteğe bağlı)", name: etiket, widget: string, required: false, hint: "Örn: Yeni, Çok satan, İndirim. Boş bırakırsanız etiket görünmez." }
     - *desen
